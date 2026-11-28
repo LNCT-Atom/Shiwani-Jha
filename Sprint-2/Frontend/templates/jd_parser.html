@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+
+{% block title %}JD Parser | Niyukti{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>Job Description Parser</h2>
+    <p>Upload a Job Description to extract structured information.</p>
+
+    {% if message %}
+        <p class="success">{{ message }}</p>
+    {% endif %}
+
+    <form action="/tp/jd-parser" method="post"
+          enctype="multipart/form-data">
+
+        <label>Upload Job Description</label>
+
+        <input type="file" name="jd_file"
+               accept=".pdf,.doc,.docx" required>
+
+        <button type="submit" class="btn">
+            Upload & Process
+        </button>
+
+    </form>
+
+    <br>
+    <a href="/tp" class="btn">Back to Dashboard</a>
+
+</div>
+
+{% endblock %}
